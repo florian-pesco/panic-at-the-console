@@ -4,6 +4,25 @@ Lightweight incident management system - detect, track, and resolve incidents wi
 
 > TUM DevOps Project - Spring 2026 · Team Panic! At the Console
 
+## About this fork
+
+This is my fork of the team repository [AET-DevOps26/team-panic-at-the-console](https://github.com/AET-DevOps26/team-panic-at-the-console). It was built by three students during the TUM DevOps course in spring 2026.
+
+**The project:** an incident management system made of microservices. It has a React dashboard, a Spring Boot gateway, and Java services for incidents, events, users, notifications and webhooks. The services talk through NATS JetStream, and a Python GenAI service writes AI summaries and suggestions. It runs with Docker Compose, Helm on Kubernetes and an Azure VM, with a full GitHub Actions CI/CD pipeline.
+
+**My part:** I owned the core domain backend, `incident-service` and `event-service`. Both are written in Java with Spring Boot, PostgreSQL, NATS and Testcontainers.
+
+| Area | What I built | PRs |
+|---|---|---|
+| Incident domain | Incident model, persistence, NATS event publishing, regeneration trigger, tests | [#42](https://github.com/AET-DevOps26/team-panic-at-the-console/pull/42) |
+| Incident REST API | Complete incident service API | [#65](https://github.com/AET-DevOps26/team-panic-at-the-console/pull/65) |
+| Event-driven workflow | NATS subscriber for the incident service | [#84](https://github.com/AET-DevOps26/team-panic-at-the-console/pull/84) |
+| Event log | `event-service`: append-only event log and incident timeline | [#89](https://github.com/AET-DevOps26/team-panic-at-the-console/pull/89) |
+| Rule engine | Configurable rules that create incidents automatically from external webhook events | [#145](https://github.com/AET-DevOps26/team-panic-at-the-console/pull/145) |
+| Documentation | Database schema docs, product backlog, definition of done, stakeholders | [#17](https://github.com/AET-DevOps26/team-panic-at-the-console/pull/17), [#137](https://github.com/AET-DevOps26/team-panic-at-the-console/pull/137), [#157](https://github.com/AET-DevOps26/team-panic-at-the-console/pull/157) |
+
+See [Student Responsibilities](#student-responsibilities) for the whole team split.
+
 <img width="1445" height="832" alt="Incident management dashboard" src="https://github.com/user-attachments/assets/5bd97923-fe16-438e-aded-9ff14bdd7a10" />
 
 ## Try It (Grading and Evaluation)
